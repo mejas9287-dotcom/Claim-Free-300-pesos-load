@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ FREE ₱300 Load Promo 2026 ⚡</title>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f2f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 0 0 30px 0;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+        }
+
+        .promo-banner {
+            width: 100%;
+            height: 220px;
+            background-image: url('free.jpeg');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 5px solid #ff9f43;
+        }
+
+        .form-content { padding: 0 30px; margin-top: 20px; }
+
+        input, select, button {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            border: 2px solid #ced4da;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .btn-claim {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 22px;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+            text-transform: uppercase;
+        }
+
+        .btn-verify {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .hidden { display: none; }
+
+        .progress-bar {
+            width: 100%;
+            background-color: #dfe4ea;
+            border-radius: 20px;
+            height: 30px;
+            margin: 25px 0;
+            overflow: hidden;
+            border: 2px solid #ced4da;
+        }
+
+        #fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            transition: width 0.2s linear;
+        }
+
+        .asa-text {
+            color: #ff4757;
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-shadow: 3px 3px 0px #2f3542;
+            margin-top: 10px;
+        }
+
+        .monkey-img {
+            width: 100%;
+            max-width: 320px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- STEP 1: INITIAL CLAIM UI -->
+        <div id="initial-ui">
+            <div class="promo-banner"></div>
+            <div class="form-content">
+                <h2 style="color: #2f3542;">Flash Giveaway!</h2>
+                <p style="color: #747d8c;">Click the button below para makuha ang iyong <strong>FREE ₱300</strong> load credits.</p>
+                <button class="btn-claim" onclick="showVerification()">Claim Now</button>
+                <p style="font-size: 12px; color: #a4b0be; margin-top: 10px;">Available for: TNT, Smart, Globe, TM, & DITO</p>
+            </div>
+        </div>
+
+        <!-- STEP 2: USER VERIFICATION -->
+        <div id="setup-ui" class="hidden">
+            <div class="promo-banner"></div>
+            <div class="form-content">
+                <h2 style="color: #2f3542;">User Verification</h2>
+                <p style="color: #747d8c; font-size: 14px;">Fill up the details for identity validation.<br> <i>(Siguraduhing tama ang iyong numero.)</i></p>
+                
+                <input type="text" id="name" placeholder="Full Name">
+                <div style="display: flex; gap: 10px;">
+                    <input type="number" id="age" placeholder="Age" style="flex: 1;">
+                    <select id="gender" style="flex: 2;">
+                        <option value="" disabled selected>Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <input type="number" id="phone" placeholder="Mobile Number (09...)">
+                <select id="network">
+                    <option value="" disabled selected>Select Network</option>
+                    <option value="Smart / TNT">Smart/TNT</option>
+                    <option value="Globe / TM">Globe/TM</option>
+                    <option value="DITO">DITO</option>
+                </select>
+                <button class="btn-verify" onclick="startPrank()">VERIFY AND REDEEM</button>
+            </div>
+        </div>
+
+        <!-- STEP 3: LOADING SEQUENCE -->
+        <div id="progress-container" class="hidden">
+            <div style="padding: 40px 30px;">
+                <div id="status-text" style="font-weight: bold; font-size: 20px;">Connecting...</div>
+                <div class="progress-bar"><div id="fill"></div></div>
+                <p id="sub-status" style="color: #747d8c;">System check in progress...</p>
+            </div>
+        </div>
+
+        <!-- STEP 4: FINAL PRANK REVEAL -->
+        <div id="prank-message" class="hidden">
+            <div style="padding: 40px 20px;">
+                <!-- Gamit ang iyong binigay na GIF link -->
+                <img src="https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyaDlob3pub2JzY2Y1bDgzdnZ0aTByeTh0Nmxrbmc2NWRhenZ1MDAwayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/TV6PjedBHLrwc1uzSI/giphy.gif" alt="Prank GIF" class="monkey-img">
+                
+                <h1 class="asa-text">UTO-UTO!</h1>
+                <p id="personalized-joke" style="font-size: 1.2rem; color: #2f3542; font-weight: 500;"></p>
+                
+                <button onclick="location.reload()" style="background-color: #747d8c; color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; margin-top: 20px;">Asa pa more, blehhhh!</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showVerification() {
+            document.getElementById('initial-ui').classList.add('hidden');
+            document.getElementById('setup-ui').classList.remove('hidden');
+        }
+
+        function startPrank() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            
+            if (!name || !phone) {
+                alert("Uy! Pakisagutan lahat ng fields para ma-claim ang ₱300 load.");
+                return;
+            }
+
+            document.getElementById('setup-ui').classList.add('hidden');
+            document.getElementById('progress-container').classList.remove('hidden');
+
+            let width = 0;
+            const fill = document.getElementById('fill');
+            const statusText = document.getElementById('status-text');
+            const subStatus = document.getElementById('sub-status');
+
+            // Mabagal na loading para mas nakaka-excite
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    showPrank(name);
+                } else {
+                    width++;
+                    fill.style.width = width + '%';
+                    
+                    if (width == 5) { statusText.innerText = "Initializing..."; subStatus.innerText = "Connecting to Telco Gateway..."; }
+                    if (width == 15) { statusText.innerText = "Verifying Identity..."; subStatus.innerText = "Validating user: " + name + "..."; }
+                    if (width == 30) { statusText.innerText = "Bypassing Security..."; subStatus.innerText = "Establishing secure connection..."; }
+                    if (width == 45) { statusText.innerText = "Checking Eligibility..."; subStatus.innerText = "Searching available ₱300 load slots..."; }
+                    if (width == 60) { statusText.innerText = "Syncing with Database..."; subStatus.innerText = "Linking load to mobile number..."; }
+                    if (width == 75) { statusText.innerText = "Authorizing Transfer..."; subStatus.innerText = "Server approval in progress..."; }
+                    if (width == 88) { statusText.innerText = "Generating Credits..."; subStatus.innerText = "Almost done, please wait..."; }
+                    if (width == 96) { statusText.innerText = "Sending Load Now..."; subStatus.innerText = "Finalizing transaction. Do not refresh!"; }
+                }
+            }, 150); 
+        }
+
+        function showPrank(userName) {
+            document.getElementById('progress-container').classList.add('hidden');
+            document.getElementById('prank-message').classList.remove('hidden');
+            document.getElementById('personalized-joke').innerHTML = 
+                "Hoy <strong>" + userName + "</strong>! <br> LOLO MO! MAG LOAD KA NG SAYO!😂";
+        }
+    </script>
+</body>
+</html>
